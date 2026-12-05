@@ -183,3 +183,17 @@
 @media(max-width:850px){.top nav{border-radius:14px}.top-actions{border-radius:14px}.top nav button,.top-actions button{padding:7px 10px}}
 @media(max-width:520px){.top{gap:7px}.top nav{max-width:100%;margin:0}.top-actions button:not(.theme){padding:6px 8px}}
 
+
+/* Page transitions use the selected navigation tab as their visual anchor. */
+.view-stage-switching{transform-origin:50% 0;will-change:transform,opacity,filter;pointer-events:none}
+
+/* Frozen page strips travel into the selected navigation tab. */
+.genie-overlay{position:fixed;inset:0;z-index:1000;overflow:hidden;pointer-events:none;contain:strict}
+.genie-strip{position:absolute;left:0;width:100%;overflow:hidden;transform-origin:50% 50%;backface-visibility:hidden;will-change:transform,opacity;mask-image:linear-gradient(to bottom,transparent,#000 16px,#000 calc(100% - 16px),transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 16px,#000 calc(100% - 16px),transparent)}
+.genie-strip:first-child{mask-image:linear-gradient(to bottom,#000,#000 calc(100% - 16px),transparent);-webkit-mask-image:linear-gradient(to bottom,#000,#000 calc(100% - 16px),transparent)}
+.genie-strip:last-child{mask-image:linear-gradient(to bottom,transparent,#000 16px,#000);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 16px,#000)}
+.genie-copy{pointer-events:none!important;transform:none!important}
+.genie-copy *{animation-play-state:paused!important;transition:none!important}
+
+/* On narrow screens the viewport bends as one surface, so no strip seams appear. */
+.genie-mobile-surface{position:absolute;inset:0;overflow:hidden;transform-origin:50% 0;will-change:transform,clip-path,opacity;backface-visibility:hidden}

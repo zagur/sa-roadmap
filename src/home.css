@@ -14,13 +14,14 @@
 .gauge-tick{stroke:var(--accent);stroke-width:2;opacity:.65;animation:gauge-tick-glow 1.1s both}
 .gauge-label{fill:var(--muted);font-size:10px;font-weight:700;opacity:.85;animation:gauge-display 1.3s both}
 .gauge-needle{fill:none}
-.gauge-needle line{stroke:#d57542;stroke-width:3;stroke-linecap:round;opacity:.42;filter:drop-shadow(0 0 2px #d5754240)}.gauge-needle circle{fill:var(--accent);stroke:var(--paper);stroke-width:2;opacity:.72}
+.gauge-needle line{stroke:var(--gauge-idle-needle);stroke-width:3;stroke-linecap:round;opacity:.58;filter:drop-shadow(0 0 2px #d5754240)}.gauge-needle circle{fill:var(--accent);stroke:var(--paper);stroke-width:2;opacity:.72}
 .gauge-percent{fill:var(--accent);font-size:27px;font-weight:800;letter-spacing:-.055em;font-variant-numeric:tabular-nums;opacity:.82}
 .home-gauge>p{font-size:10px;font-weight:800;letter-spacing:.13em;margin:10px 0 0;animation:gauge-display 2.8s both}
 @keyframes gauge-ignite{0%{box-shadow:inset 0 0 0 5px var(--soft),0 0 0 transparent;filter:brightness(.7)}40%{box-shadow:inset 0 0 0 5px var(--soft),0 0 24px var(--accent);filter:brightness(1.12)}100%{box-shadow:inset 0 0 0 5px var(--soft),0 12px 32px #102e1d12;filter:brightness(1)}}
 @keyframes gauge-tick-glow{0%{opacity:.15}55%{opacity:1;stroke-width:3}100%{opacity:.65;stroke-width:2}}
 @keyframes gauge-display{0%,50%{opacity:.25}72%{opacity:.65}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.home-gauge-face,.gauge-tick,.gauge-label,.home-gauge>p{animation:none}}
+.home-gauge[data-ready="false"] .home-gauge-face,.home-gauge[data-ready="false"] .gauge-tick,.home-gauge[data-ready="false"] .gauge-label,.home-gauge[data-ready="false"]>p{animation:none}
 .home-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
 .home-grid>section{min-width:0;border:1px solid var(--line);background:var(--paper);padding:24px;display:flex;flex-direction:column;align-items:start}
 .home-next{min-height:354px;background:var(--soft)!important;justify-content:space-between}
@@ -41,3 +42,22 @@
 [data-theme=dark] .home-primary{color:#10251a}
 @media(max-width:850px){.home-page{padding:28px 16px 48px}.home-intro{align-items:start}.home-grid{grid-template-columns:1fr}.home-next,.home-map-card{min-height:300px}.home-small-card{min-height:160px}}
 @media(max-width:540px){.home-intro{display:block}.home-intro h1{font-size:45px}.home-gauge{width:230px;max-width:100%;margin:24px auto 0}.home-grid>section{padding:20px}.home-map-node{font-size:9px}.home-map-preview{height:195px}}
+
+/* A quiet full-viewport route behind the home dashboard. */
+.home-scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;--home-route-line:rgba(21,93,75,.16);--home-route-dot:rgba(21,93,75,.1)}
+[data-theme=dark] .home-scene{--home-route-line:rgba(145,208,173,.15);--home-route-dot:rgba(145,208,173,.09)}
+.home-scene::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--home-route-dot) 1px,transparent 1.5px) 0 0/30px 30px}
+.home-route-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.home-route-line,.home-route-arc{fill:none;stroke:var(--home-route-line);stroke-width:1.5}
+.home-route-arc{stroke-dasharray:3 10}
+.home-route-node{fill:var(--accent);opacity:.28}
+.home-page{position:relative;z-index:1}
+.home-grid>section{background:rgba(255,255,255,.86);border-color:rgba(21,93,75,.2);box-shadow:0 12px 30px #102e1d0d;backdrop-filter:blur(20px) saturate(115%);-webkit-backdrop-filter:blur(20px) saturate(115%)}
+.home-grid>.home-next{background:rgba(230,242,236,.87)!important}
+[data-theme=dark] .home-grid>section{background:rgba(25,35,31,.87);border-color:rgba(145,208,173,.2);box-shadow:0 12px 30px #0000001c}
+[data-theme=dark] .home-grid>.home-next{background:rgba(37,58,48,.88)!important}
+.home-gauge{--gauge-idle-needle:#37584b;--gauge-yellow:#b38a14;--gauge-orange:#c96a25;--gauge-red:#c43b3b}
+[data-theme=dark] .home-gauge{--gauge-idle-needle:#eef5ef;--gauge-yellow:#f4d45f;--gauge-orange:#f2a04f;--gauge-red:#ef5c5c}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.home-grid>section{background:var(--paper)}.home-grid>.home-next{background:var(--soft)!important}}
+@media(max-width:850px){.home-route-art{opacity:.55}}
+@media(max-width:540px){.home-route-art{display:none}}
