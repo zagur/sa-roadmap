@@ -1,6 +1,8 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from html import escape
+from base64 import b64decode
+from hashlib import sha256
 import re
 import sys
 
@@ -38,8 +40,18 @@ class Extractor(HTMLParser):
         for key, value in attrs:
             if key not in allowed or value is None:
                 continue
+            if key == 'src' and value.startswith('data:'):
+                embedded = re.fullmatch(r'data:image/(png|jpeg|gif|webp);base64,([A-Za-z0-9+/=]+)', value)
+                if not embedded:
+                    continue
+                image = b64decode(embedded.group(2), validate=True)
+                extension = 'jpg' if embedded.group(1) == 'jpeg' else embedded.group(1)
+                filename = f'embedded-{sha256(image).hexdigest()[:16]}.{extension}'
+                (target.parent / filename).write_bytes(image)
+                value = './' + filename
             if key in ('href', 'src') and not (value.startswith(('./Учебный материал - master_files/', 'https://', 'http://', '#'))):
-                continue
+                if key != 'src' or not value.startswith('./embedded-'):
+                    continue
             clean.append(f' {key}="{escape(value, quote=True)}"')
         if tag == 'span':
             style = attributes.get('style', '')

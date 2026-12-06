@@ -11,6 +11,7 @@
 .reading article{max-width:900px;padding:48px clamp(22px,5vw,64px)}
 .content{font-size:16px;line-height:1.75;color:var(--ink);hyphens:auto}
 .content p{margin:0 0 1.15em}
+.content p:not(:has(img)), .content li{text-align:justify;hyphens:auto}
 .content p:has(>strong:first-child){margin-top:1.25em}
 .content strong{font-weight:750;color:var(--ink)}
 .content .note-paragraph{border-left:3px solid var(--accent);background:var(--soft);padding:11px 15px;margin:20px 0}

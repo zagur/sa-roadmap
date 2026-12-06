@@ -1,5 +1,6 @@
 import {useCallback,useEffect,useRef,useState,type Dispatch,type SetStateAction} from 'react';
 import {empty,mergeStudy,readStudy,saveStudy,type StudyState} from './studyState';
+import {splitLessonChildren} from './material';
 
 type Field='done'|'bookmarks'|'homeworkDone'|'reviewAt'|'personalTemplateUrl'|'lastId'|'cardReview'|'cardRound';
 type Value=boolean|string|null;
@@ -101,7 +102,12 @@ export function useStudyStore():[StudyState,Dispatch<SetStateAction<StudyState>>
   if(!localStorage.getItem(syncKeyStorage)){setStatus('local');return}
   busy.current=true;
   try{
-   const server=await getRecords();
+   let server=await getRecords();
+   const migrations=[...splitLessonChildren].filter(([parent])=>server.some(record=>record.field==='done'&&record.itemId===parent&&record.value===true));
+   if(migrations.length){
+    await postOperations(migrations.flatMap(([parent,children])=>[operation('done',parent,false),...children.map(id=>operation('done',id,true))]));
+    server=await getRecords();
+   }
    let queue=readQueue();
    if(localStorage.getItem(linkedKey)!=='1'){
     const remote=fromRecords(empty(),server);
