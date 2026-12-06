@@ -1,4 +1,5 @@
 import type {Section} from './material';
+import {sectionId} from './sectionIds';
 
 // Порядок чтения независим от расположения заголовков в исходном документе.
 // Идентификаторы разделов сохраняются, поэтому прогресс и заметки не теряются.
@@ -15,7 +16,7 @@ export const groups=[
  {name:'Архитектура',ids:['s136','s148','s202']},
  {name:'Собеседование и повторение',ids:['s59','s201']}
 ] as const;
-const ranks=new Map<string,number>(groups.flatMap((group,groupIndex)=>group.ids.map((id,itemIndex)=>[id,groupIndex*100+itemIndex] as const)));
-const labels=new Map<string,string>(groups.flatMap(group=>group.ids.map(id=>[id,group.name] as const)));
+const ranks=new Map<string,number>(groups.flatMap((group,groupIndex)=>group.ids.map((id,itemIndex)=>[sectionId(id),groupIndex*100+itemIndex] as const)));
+const labels=new Map<string,string>(groups.flatMap(group=>group.ids.map(id=>[sectionId(id),group.name] as const)));
 export const groupFor=(id:string)=>labels.get(id)||'Другие разделы';
 export const orderSections=(sections:Section[])=>[...sections].sort((a,b)=>(ranks.get(a.id)??9999)-(ranks.get(b.id)??9999));
